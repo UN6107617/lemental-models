@@ -1,6 +1,6 @@
 # Lemental models
 
-The model files that the Lemental Android app downloads to remove photo backgrounds on the device. They are published here, as release files, so the app does not rely on another project's download page.
+The model files that the Lemental Android app downloads to remove photo backgrounds and upscale photos on the device. They are published here, as release files, so the app does not rely on another project's download page.
 
 The files are unchanged copies of the ONNX files that [rembg](https://github.com/danielgatis/rembg) publishes in its release v0.0.0. Their MD5 values match the ones in rembg's source. The app checks every download against the SHA-256 below and throws away a file that does not match.
 
@@ -12,11 +12,24 @@ The files are unchanged copies of the ONNX files that [rembg](https://github.com
 
 Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v1/<file>`.
 
+## Release v2: optional Premium models
+
+Larger models that Premium subscribers can download in the app. They are ONNX exports made for Lemental from the official weights, with PyTorch's ONNX exporter (opset 17). BiRefNet's deformable convolution is written with standard operators so the files run in ONNX Runtime on Android. Each export was checked against the original PyTorch model. The app checks every download against the SHA-256 below.
+
+| File | Model | Bytes | SHA-256 | Licence |
+|---|---|---|---|---|
+| `birefnet-lite-2k.onnx` | BiRefNet Lite 2K (`ZhengPeng7/BiRefNet_lite-2K`), input 2560 × 1440 or 1440 × 2560 | 181,747,148 | `c3ce05cb4f91ea8d0b7e33e76911a5529ccf68baccbb909e7e25496a165759f8` | MIT |
+| `birefnet-hr-matting.onnx` | BiRefNet HR Matting (`ZhengPeng7/BiRefNet_HR-matting`), input 2048 × 2048 | 930,127,323 | `183ec28df6ba371d9651523dcc64a14ce9a5e4d79ae3077bcbd401ec55b0f4d9` | MIT |
+| `realesrgan-x4plus.onnx` | Real-ESRGAN x4plus (`RealESRGAN_x4plus.pth`, Real-ESRGAN release v0.1.0), 4× upscaling | 67,051,618 | `26ce9e38c9fff083ed6da886c35e8c5d594058c533617876506ac765eb10e5ca` | BSD 3-Clause |
+
+Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v2/<file>`.
+
 ## Credits
 
 - IS-Net: Xuebin Qin and the DIS authors, <https://github.com/xuebinqin/DIS>
 - BiRefNet: Peng Zheng and the BiRefNet authors, <https://github.com/ZhengPeng7/BiRefNet>
+- Real-ESRGAN: Xintao Wang and the Real-ESRGAN authors, <https://github.com/xinntao/Real-ESRGAN>
 - U²-Net: Xuebin Qin and the U²-Net authors, <https://github.com/xuebinqin/U-2-Net>
-- ONNX conversions: Daniel Gatis for rembg, <https://github.com/danielgatis/rembg>
+- ONNX conversions in v1: Daniel Gatis for rembg, <https://github.com/danielgatis/rembg>
 
 The licence texts are in `LICENSES/`.
