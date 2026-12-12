@@ -19,10 +19,13 @@ Larger models that Premium subscribers can download in the app. They are ONNX ex
 | File | Model | Bytes | SHA-256 | Licence |
 |---|---|---|---|---|
 | `birefnet-lite-2k.onnx` | BiRefNet Lite 2K (`ZhengPeng7/BiRefNet_lite-2K`), input 2560 × 1440 or 1440 × 2560 | 181,747,148 | `c3ce05cb4f91ea8d0b7e33e76911a5529ccf68baccbb909e7e25496a165759f8` | MIT |
-| `birefnet-hr-matting.onnx` | BiRefNet HR Matting (`ZhengPeng7/BiRefNet_HR-matting`), input 2048 × 2048 | 930,127,323 | `183ec28df6ba371d9651523dcc64a14ce9a5e4d79ae3077bcbd401ec55b0f4d9` | MIT |
+| `birefnet-hr-matting-1536.onnx` | BiRefNet HR Matting (`ZhengPeng7/BiRefNet_HR-matting`), input 1536 × 1536 | 930,034,551 | `6d12bebd4414321eb355d05aaabf1c40dbbd0cef82827742535e5c23ecf68243` | MIT |
+| `birefnet-hr-matting.onnx` | BiRefNet HR Matting (`ZhengPeng7/BiRefNet_HR-matting`), input 2048 × 2048, used by app build 28 only | 930,127,323 | `183ec28df6ba371d9651523dcc64a14ce9a5e4d79ae3077bcbd401ec55b0f4d9` | MIT |
 | `realesrgan-x4plus.onnx` | Real-ESRGAN x4plus (`RealESRGAN_x4plus.pth`, Real-ESRGAN release v0.1.0), 4× upscaling | 67,051,618 | `26ce9e38c9fff083ed6da886c35e8c5d594058c533617876506ac765eb10e5ca` | BSD 3-Clause |
 
 Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v2/<file>`.
+
+HR Matting at 2048 × 2048 needs about 10 GB of memory, more than a 12 GB phone gives one app, so from build 29 the app runs it at 1536 × 1536: about 5 GB, with nearly the same cutout. The 2048 file stays here for build 28.
 
 ## Credits
 
