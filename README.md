@@ -1,6 +1,6 @@
 # Lemental models
 
-The model files that the Lemental Android app downloads to remove photo backgrounds and upscale photos on the device. They are published here, as release files, so the app does not rely on another project's download page.
+The model files that the Lemental apps (Android, and the desktop app for Windows and macOS) download to remove photo backgrounds and upscale photos on the device. They are published here, as release files, so the app does not rely on another project's download page.
 
 The files are unchanged copies of the ONNX files that [rembg](https://github.com/danielgatis/rembg) publishes in its release v0.0.0. Their MD5 values match the ones in rembg's source. The app checks every download against the SHA-256 below and throws away a file that does not match.
 
@@ -27,12 +27,24 @@ Each file is at `https://github.com/UN6107617/lemental-models/releases/download/
 
 HR Matting at 2048 × 2048 needs about 10 GB of memory, more than a 12 GB phone gives one app, so from build 29 the app runs it at 1536 × 1536: about 5 GB, with nearly the same cutout. The 2048 file stays here for build 28.
 
+## Release v3: Smart Select
+
+Segment Anything, used by the desktop app's Smart Select: the user clicks what to keep. The files are unchanged copies of the ONNX files of Meta's Segment Anything ViT-B (`sam_vit_b_01ec64.pth`) that rembg publishes in its release v0.0.0; their MD5 values match the ones in rembg's source. The encoder runs once per photo, the small decoder once per click. The app checks every download against the SHA-256 below.
+
+| File | Model | Bytes | SHA-256 | Licence |
+|---|---|---|---|---|
+| `sam_vit_b_01ec64.encoder.onnx` | Segment Anything ViT-B, image encoder | 359,217,310 | `62a29c39ebc8ae4dfc3d9ec8eae28c28efc8360233fa8ffba229eb9f6ac0c30a` | Apache 2.0 |
+| `sam_vit_b_01ec64.decoder.onnx` | Segment Anything ViT-B, prompt encoder and mask decoder | 16,500,570 | `9820a48a2d002aead7b4dab204d813176a810a5f1dc8f32e32f759cc070ae97e` | Apache 2.0 |
+
+Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v3/<file>`.
+
 ## Credits
 
 - IS-Net: Xuebin Qin and the DIS authors, <https://github.com/xuebinqin/DIS>
 - BiRefNet: Peng Zheng and the BiRefNet authors, <https://github.com/ZhengPeng7/BiRefNet>
 - Real-ESRGAN: Xintao Wang and the Real-ESRGAN authors, <https://github.com/xinntao/Real-ESRGAN>
 - U²-Net: Xuebin Qin and the U²-Net authors, <https://github.com/xuebinqin/U-2-Net>
-- ONNX conversions in v1: Daniel Gatis for rembg, <https://github.com/danielgatis/rembg>
+- Segment Anything: Meta AI Research (FAIR), <https://github.com/facebookresearch/segment-anything>
+- ONNX conversions in v1 and v3: Daniel Gatis for rembg, <https://github.com/danielgatis/rembg>
 
 The licence texts are in `LICENSES/`.
