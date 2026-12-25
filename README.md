@@ -38,6 +38,17 @@ Segment Anything, used by the desktop app's Smart Select: the user clicks what t
 
 Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v3/<file>`.
 
+## Release v4: lighter Smart Select
+
+MobileSAM, used by Smart Select in the native desktop app: Segment Anything with a much smaller image encoder. The files are unchanged copies of `mobile_sam_image_encoder.onnx` and `sam_mask_decoder_single.onnx` that Acly publishes at <https://huggingface.co/Acly/MobileSAM> (revision `0d3b403`), under the names below. Every weight in them was compared with the makers' own `mobile_sam.pt` and is the same, or is such a layer with its normalisation folded in, as the export does. The encoder runs once per photo, the small decoder once per click. The app checks every download against the SHA-256 below.
+
+| File | Model | Bytes | SHA-256 | Licence |
+|---|---|---|---|---|
+| `mobile-sam.encoder.onnx` | MobileSAM, image encoder | 28,157,093 | `580f5fb648ea1062c0aabc26217aed56921985f03f0cbbd852bba81d760cc749` | Apache 2.0 |
+| `mobile-sam.decoder.onnx` | MobileSAM, prompt encoder and mask decoder (one mask) | 16,501,323 | `93915fc7c993ab9d59ab8c9ccd3bce37f7509c81ab4150a74abd4d2abbd8570d` | Apache 2.0 |
+
+Each file is at `https://github.com/UN6107617/lemental-models/releases/download/v4/<file>`. The files of release v3 stay for the older Python app.
+
 ## Credits
 
 - IS-Net: Xuebin Qin and the DIS authors, <https://github.com/xuebinqin/DIS>
@@ -45,6 +56,8 @@ Each file is at `https://github.com/UN6107617/lemental-models/releases/download/
 - Real-ESRGAN: Xintao Wang and the Real-ESRGAN authors, <https://github.com/xinntao/Real-ESRGAN>
 - U²-Net: Xuebin Qin and the U²-Net authors, <https://github.com/xuebinqin/U-2-Net>
 - Segment Anything: Meta AI Research (FAIR), <https://github.com/facebookresearch/segment-anything>
+- MobileSAM: Chaoning Zhang and the MobileSAM authors, <https://github.com/ChaoningZhang/MobileSAM>
+- ONNX conversion in v4: Acly, <https://huggingface.co/Acly/MobileSAM> (MIT)
 - ONNX conversions in v1 and v3: Daniel Gatis for rembg, <https://github.com/danielgatis/rembg>
 
 The licence texts are in `LICENSES/`.
